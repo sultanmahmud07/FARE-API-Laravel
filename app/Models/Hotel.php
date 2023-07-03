@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Hotel extends Model
+{
+    use HasFactory;
+    protected $fillable = [
+        'name',
+        'contact',
+        'email',
+        'address',
+        'hotel_location_id',
+        'category',
+        'logo',
+        'rating'
+    ];
+
+    public function facility(){
+        return $this->hasMany(RoomFacility::class);
+    }
+
+    public function location(){
+        return $this->belongsTo(HotelLocation::class);
+    }
+
+    public function policy(){
+        return $this->hasMany(HotelPolicy::class);
+    }
+
+    public function category(){
+        return $this->hasMany(RoomCategory::class);
+    }
+
+}
