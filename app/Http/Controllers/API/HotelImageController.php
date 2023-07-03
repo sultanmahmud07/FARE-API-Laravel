@@ -81,9 +81,7 @@ class HotelImageController extends Controller
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $name = 'imarn';
-//            $path ='images/uploads/test';
             $image->move('images/uploads/test',$name . '.webp');
-//            Image::make($image)->save(public_path($path) . $name,50, 'webp');
             return response()->json(['success' => true, 'message' => 'Image uploaded successfully']);
         }
 

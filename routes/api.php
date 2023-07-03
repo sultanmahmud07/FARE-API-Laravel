@@ -66,7 +66,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 });
 });
 
-Route::resource('room-category', RoomCategoryController::class);
+//Route::resource('room-category', RoomCategoryController::class);
 
 Route::prefix('partner')->group(function () {
     Route::post('partner-login', [PartnerAuthController::class, 'partner_login']);

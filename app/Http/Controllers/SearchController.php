@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\LiveSearchResource;
 use App\Http\Resources\SearchResultResource;
 use App\Models\Hotel;
 use App\Models\HotelLocation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class SearchController extends Controller
 {
@@ -37,9 +39,12 @@ class SearchController extends Controller
     }
 
     public function live_search($location){
-       return $data = HotelLocation::where('country', 'LIKE', "%$location%")
+//     $location = Str::lower($location);
+       $data = HotelLocation::where('country', 'LIKE', "%$location%")
            ->orWhere('city', 'LIKE', "%$location%")
            ->orWhere('district', 'LIKE', "%$location%")
            ->orWhere('area', 'LIKE', "%$location%")->get();
+
+       return LiveSearchResource::collection($data);
     }
 }

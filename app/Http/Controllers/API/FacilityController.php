@@ -58,7 +58,6 @@ class FacilityController extends Controller
      */
     public function update(Request $request, Facility $facility)
     {
-//        return $request;
         $this->validate($request, [
            'title' => 'required'
         ]);
