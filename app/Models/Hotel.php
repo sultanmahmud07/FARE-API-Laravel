@@ -19,9 +19,9 @@ class Hotel extends Model
         'rating'
     ];
 
-    public function facility(){
-        return $this->hasMany(RoomFacility::class);
-    }
+//    public function facility(){
+//        return $this->hasMany(RoomFacility::class);
+//    }
 
     public function location(){
         return $this->belongsTo(HotelLocation::class);
@@ -31,8 +31,12 @@ class Hotel extends Model
         return $this->hasMany(HotelPolicy::class);
     }
 
-    public function category(){
-        return $this->hasMany(RoomCategory::class);
+    public function hotel_image(){
+        return $this->hasMany(HotelImage::class);
     }
+
+//    public function category(){
+//        return $this->hasMany(RoomCategory::class);
+//    }
 
 }

@@ -4,6 +4,9 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\Hotel;
+use App\Models\HotelPolicy;
+use App\Models\Partner;
+use App\Models\Role;
 use Illuminate\Http\Request;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Validator;
@@ -15,7 +18,7 @@ class HotelController extends Controller
      */
     public function index()
     {
-        return Hotel::with('location', 'facility', 'policy', 'category')->get();
+        return Hotel::with('location', 'policy')->get();
     }
 
     /**
@@ -45,28 +48,15 @@ class HotelController extends Controller
         $logo = $request->input('logo');
         $data = $request->all();
         if (isset($logo)) {
-            $id = Hotel::count();
-            if ($id > 0) {
-                $id = Hotel::latest()->first()->id;
-                $id += 1;
-            } else {
-                $id = 1;
-            }
             $name = $request->input('name');
             $logoName  = str_replace(' ', '-', $name) . '.webp';
             $height = 200;
             $width = 200;
             $path = 'images/uploads/logo/';
-            // $image-> move(public_path('public/Images/uploads/orders/'), $imageName);
             Image::make($logo)->fit($width, $height)->save(public_path($path) . $logoName, 50, 'webp');
             $data['logo'] = $logoName;
         }
-//        $data = $request->all();
-
-
         Hotel::create($data);
-//        return $data;
-
         return response()->json(['msg' => 'Hotel added successfully']);
 
     }
@@ -100,6 +90,16 @@ class HotelController extends Controller
      */
     public function destroy(Hotel $hotel)
     {
+        $partner_id = Role::where('hotel_id', $hotel->id)->value('partner_id');
+        Role::where('hotel_id', $hotel->id)->delete();
+        HotelPolicy::where('hotel_id', $hotel->id)->delete();
+        Partner::where('id', $partner_id)->delete();
+        $logoPath = 'images/uploads/logo/';
+        $logoName = $hotel->logo;
+        $logo = public_path($logoPath . $logoName);
+        if (file_exists($logo)) {
+            unlink($logo);
+        }
         $hotel->delete();
         return response()->json(['msg' => 'Hotel Deleted']);
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Models\Facility;
 use App\Models\FacilityItem;
+use App\Models\RoomFacility;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 class FacilityController extends Controller
@@ -73,6 +74,7 @@ class FacilityController extends Controller
     {
         $id = $facility->id;
         FacilityItem::where('facility_id', $id)->delete();
+        RoomFacility::where('facility_id', $id)->delete();
 //        $items->delete();
         $facility->delete();
         return response()->json(['msg' => 'Facility Deleted']);

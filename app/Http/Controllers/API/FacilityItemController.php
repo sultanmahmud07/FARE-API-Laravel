@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Models\FacilityItem;
+use App\Models\RoomFacility;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 class FacilityItemController extends Controller
@@ -72,6 +73,7 @@ class FacilityItemController extends Controller
      */
     public function destroy(FacilityItem $facilityItem)
     {
+        RoomFacility::where('facility_item_id', $facilityItem->id)->delete();
         $facilityItem->delete();
         return response()->json(['msg' => 'Facility Item Deleted']);
 

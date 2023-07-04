@@ -15,6 +15,7 @@ class PartnerPromotionController extends Controller
      */
     public function index()
     {
+//        return auth()->user()->name;
         $hotel_id = Role::where('partner_id', auth()->user()->id)->value('hotel_id');
         return PartnerPromotion::where('hotel_id', $hotel_id)->get();
     }
@@ -60,7 +61,8 @@ class PartnerPromotionController extends Controller
      */
     public function show($id)
     {
-        $partnerPromotion = PartnerPromotion::where('side_no', $id)->latest()->get();
+        $hotel_id = Role::where('partner_id', auth()->user()->id)->value('hotel_id');
+        $partnerPromotion = PartnerPromotion::where('hotel_id', $hotel_id)->where('side_no', $id)->latest()->get();
         return PartnerPromotionResource::collection($partnerPromotion);
     }
 
@@ -85,8 +87,21 @@ class PartnerPromotionController extends Controller
      */
     public function destroy(PartnerPromotion $partnerPromotion)
     {
-        $partnerPromotion->delete();
-        return response()->json(['msg' => 'Promotion deleted successfully']);
+        $hotel_id = Role::where('partner_id', auth()->user()->id)->value('hotel_id');
+        if($hotel_id == $partnerPromotion->hotel_id)
+        {
+            $path = 'images/uploads/partnerPromotion/';
+            $promotionImageName = $partnerPromotion->image;
+            $image = public_path($path . $promotionImageName);
+            if(file_exists($image))
+            {
+                unlink($image);
+            }
+            $partnerPromotion->delete();
+            return response()->json(['msg' => 'Promotion deleted successfully']);
+        }else{
+            return response()->json(['msg' => 'Unauthenticated']);
+        }
 
     }
 }

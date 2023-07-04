@@ -11,6 +11,7 @@ use App\Http\Controllers\API\PartnerAuthController;
 use App\Http\Controllers\API\PartnerController;
 use App\Http\Controllers\API\RoomCategoryController;
 use App\Http\Controllers\API\RoomDetailsController;
+use App\Http\Controllers\partner\PartnerHotelUpdateController;
 use App\Http\Controllers\PartnerPromotionController;
 use App\Http\Controllers\SearchController;
 use Illuminate\Http\Request;
@@ -78,5 +79,7 @@ Route::prefix('partner')->group(function () {
         Route::resource('room-details', RoomDetailsController::class);
         Route::resource('partner-promotion', PartnerPromotionController::class);
         Route::resource('hotel-image', HotelImageController::class);
+        Route::get('hotel', [PartnerHotelUpdateController::class, 'hotel']);
+        Route::put('update-hotel', [PartnerHotelUpdateController::class, 'update_hotel']);
     });
 });

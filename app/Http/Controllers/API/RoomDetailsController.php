@@ -64,10 +64,7 @@ class RoomDetailsController extends Controller
         $roomData['price'] = $request->input('price');
         $roomData['discount'] = $request->input('discount');
         $roomData['available'] = $request->input('available');
-//        return $roomData;
         $roomDetails = RoomDetails::create($roomData);
-//        return $roomDetails->id;
-//        return response()->json(['msg' => 'Room Details added']);
 
         $facilities = $request->input('facilities');
         $images = $request->input('images');
@@ -76,11 +73,9 @@ class RoomDetailsController extends Controller
             if (isset($image)) {
                 $name = $request->input('title');
                 $imageName  = str_replace(' ', '-', $name) . $key . '.webp';
-//                $imageName  = 'hotel' . $key . '.webp';
                 $height = 800;
                 $width = 800;
                 $path = 'images/uploads/rooms/';
-                // $image-> move(public_path('public/Images/uploads/orders/'), $imageName);
                 Image::make($image)->fit($width, $height)->save(public_path($path) . $imageName, 50, 'webp');
                 $data['image'] = $imageName;
                 RoomImage::create($data);
