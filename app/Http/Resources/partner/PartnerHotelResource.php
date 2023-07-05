@@ -29,6 +29,7 @@ class PartnerHotelResource extends JsonResource
             "rating" => $this->rating,
             "order" => $this->order,
             "admin_commission" => $this->admin_commission,
+            "policy" => HotelPolicyResource::collection($this->policy),
 //            "hotel_image" => HotelImageResource::collection($this->hotel_image),
         ];
     }

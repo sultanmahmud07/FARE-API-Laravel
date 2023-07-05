@@ -66,7 +66,7 @@ class HotelController extends Controller
      */
     public function show($id)
     {
-        return Hotel::with('location', 'facility', 'policy', 'category')->findOrFail($id);
+        return Hotel::with('facility', 'policy')->findOrFail($id);
     }
 
     /**
