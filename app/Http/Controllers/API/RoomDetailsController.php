@@ -37,6 +37,7 @@ class RoomDetailsController extends Controller
             'title' => 'required',
             'hide' => 'required',
             'order' => 'required',
+            'hotel_id' => 'required',
             'room_category_id' => 'required',
             'food_package' => 'required',
             'size' => 'required',
@@ -53,6 +54,7 @@ class RoomDetailsController extends Controller
         $roomData['title'] = $request->input('title');
         $roomData['hide'] = $request->input('hide');
         $roomData['order'] = $request->input('order');
+        $roomData['hotel_id'] = $request->input('hotel_id');
         $roomData['room_category_id'] = $request->input('room_category_id');
         $roomData['food_package'] = $request->input('food_package');
         $roomData['size'] = $request->input('size');
@@ -85,8 +87,8 @@ class RoomDetailsController extends Controller
         foreach ($facilities as $facility){
             $roomFacility = [
                 'room_details_id' => $roomDetails->id,
-                'facility_id' => $facility['facility_id'],
-                'facility_item_id' => $facility['facility_item_id'],
+                'facilities_id' => $facility['facility_id'],
+                'facility_items_id' => $facility['facility_item_id'],
             ];
             RoomFacility::create($roomFacility);
         }
@@ -120,8 +122,21 @@ class RoomDetailsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(RoomDetails $roomDetails)
+    public function destroy($id)
     {
+        $roomDetails = RoomDetails::findOrFail($id);
+        RoomFacility::where('room_details_id', $id)->delete();
+        $images = RoomImage::where('room_details_id', $id)->get();
+        foreach ($images as $image)
+        {
+            $imagePath = 'images/uploads/rooms/';
+            $imageName = $image->image;
+            $filePath = public_path($imagePath . $imageName);
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+            $image->delete();
+        }
         $roomDetails->delete();
         return response()->json(['msg' => 'Room Details Deleted']);
     }

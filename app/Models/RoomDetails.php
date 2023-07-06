@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class RoomDetails extends Model
 {
     use HasFactory;
-    protected $fillable = ['title', 'hide', 'order', 'room_category_id', 'food_package', 'size', 'smoking', 'language', 'parking', 'adult', 'child', 'price', 'discount', 'available', 'status'];
+    protected $fillable = ['title', 'hide', 'order', 'hotel_id', 'room_category_id', 'food_package', 'size', 'smoking', 'language', 'parking', 'adult', 'child', 'price', 'discount', 'available', 'status'];
     protected $guarded;
 
     public function room_category(){

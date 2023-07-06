@@ -24,7 +24,7 @@ class Hotel extends Model
 //    }
 
     public function location(){
-        return $this->belongsTo(HotelLocation::class);
+        return $this->belongsTo(HotelLocation::class, 'id');
     }
 
     public function policy(){

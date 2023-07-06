@@ -16,11 +16,10 @@ class SearchResultResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-//        $logoName = $this->logo;
-//        $logoPath = 'images/uploads/logo/';
-//        $logo = url($logoPath . $logoName);
-        $hotelImages = HotelImage::where('hotel_id', $this->id)->take(1)->get();
+        $hotelImage = HotelImage::where('hotel_id', $this->id)->value('image');
         $location = HotelLocation::findOrFail($this->hotel_location_id);
+        $path = 'images/uploads/hotels/';
+
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -29,7 +28,7 @@ class SearchResultResource extends JsonResource
             'area' => $location->area,
             'category' => $this->category,
             'rating' => $this->rating,
-            'images' => HotelImageResource::collection($hotelImages),
+            'images' => url($path . $hotelImage),
         ];
     }
 }

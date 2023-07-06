@@ -17,6 +17,7 @@ return new class extends Migration
             $table->boolean('hide');
             $table->tinyInteger('order')->nullable();
             $table->unsignedBigInteger('room_category_id');
+            $table->unsignedBigInteger('hotel_id');
             $table->string('food_package');
             $table->string('size')->nullable();
             $table->string('smoking');
@@ -29,6 +30,7 @@ return new class extends Migration
             $table->tinyInteger('available')->nullable();
             $table->tinyInteger('status')->default(1);
             $table->foreign('room_category_id')->references('id')->on('room_categories');
+            $table->foreign('hotel_id')->references('id')->on('hotels');
 //            $table->foreign('food_id')->references('id')->on('food_packages');
             $table->timestamps();
         });

@@ -18,6 +18,8 @@ class PartnerHotelUpdateController extends Controller
     }
     public function update_hotel(Request $request){
         $this->validate($request,[
+            'email' => 'required',
+            'contact' => 'required',
 
         ]);
     }

@@ -10,8 +10,8 @@ class RoomFacility extends Model
     use HasFactory;
     protected $fillable = [
         'room_details_id',
-        'facility_id',
-        'facility_item_id'
+        'facilities_id',
+        'facility_items_id'
     ];
 
     public function room(){

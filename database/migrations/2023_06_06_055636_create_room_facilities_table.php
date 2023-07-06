@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('room_facilities', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('room_details_id');
-            $table->unsignedBigInteger('facility_id');
-            $table->unsignedBigInteger('facility_item_id');
-            $table->foreign('room_id')->references('id')->on('room_details');
-            $table->foreign('facility_id')->references('id')->on('facilities');
-            $table->foreign('facility_item_id')->references('id')->on('facility_items');
+            $table->unsignedBigInteger('facilities_id');
+            $table->unsignedBigInteger('facility_items_id');
+            $table->foreign('room_details_id')->references('id')->on('room_details');
+            $table->foreign('facilities_id')->references('id')->on('facilities');
+            $table->foreign('facility_items_id')->references('id')->on('facility_items');
             $table->timestamps();
         });
     }
