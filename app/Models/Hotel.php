@@ -16,7 +16,8 @@ class Hotel extends Model
         'hotel_location_id',
         'category',
         'logo',
-        'rating'
+        'rating',
+        'admin_commission'
     ];
 
 //    public function facility(){
@@ -33,6 +34,10 @@ class Hotel extends Model
 
     public function hotel_image(){
         return $this->hasMany(HotelImage::class);
+    }
+
+    public function rooms(){
+        return $this->hasMany(RoomDetails::class);
     }
 
 //    public function category(){

@@ -20,10 +20,10 @@ return new class extends Migration
             $table->string('address');
             $table->string('category');
             $table->string('logo');
-            $table->float('rating', 2, 1)->default(0);
+            $table->float('rating', 3, 2)->default(0);
             $table->tinyInteger('order')->nullable();
             $table->tinyInteger('status')->default(1);
-            $table->float('admin_commission', 2, 1)->nullable();
+            $table->float('admin_commission', 4, 2)->nullable();
             $table->foreign('hotel_location_id')->references('id')->on('hotel_locations');
             $table->timestamps();
         });

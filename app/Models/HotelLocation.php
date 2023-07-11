@@ -9,11 +9,9 @@ class HotelLocation extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'hotel_id',
         'country',
-        'division',
         'district',
-        'thana',
+        'city',
         'area',
         'address',
         'postal_code'

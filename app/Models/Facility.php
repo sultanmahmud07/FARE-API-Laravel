@@ -10,7 +10,7 @@ class Facility extends Model
     use HasFactory;
     protected $fillable = ['title'];
 
-    public function facility_item(){
+    public function facility_items(){
         return $this->hasMany(FacilityItem::class);
     }
 

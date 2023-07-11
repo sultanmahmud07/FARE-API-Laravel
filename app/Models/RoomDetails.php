@@ -15,11 +15,16 @@ class RoomDetails extends Model
         return $this->belongsTo(RoomCategory::class);
     }
 
-    public function room_facility(){
-        return $this->hasMany(RoomFacility::class);
+    public function facility(){
+        return $this->belongsToMany(Facility::class, 'room_facilities', 'room_details_id', 'facilities_id')
+            ->with('facility_items');
     }
 
     public function room_image(){
         return $this->hasMany(RoomImage::class);
+    }
+
+    public function hotel(){
+        return $this->belongsTo(Hotel::class);
     }
 }

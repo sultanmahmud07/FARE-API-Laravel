@@ -18,7 +18,7 @@ class RoomFacility extends Model
         return $this->belongsTo(RoomDetails::class);
     }
 
-    public function facility(){
+    public function facilities(){
         return $this->belongsTo(Facility::class);
     }
 
