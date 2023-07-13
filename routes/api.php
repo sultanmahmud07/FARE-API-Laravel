@@ -11,6 +11,8 @@ use App\Http\Controllers\API\PartnerAuthController;
 use App\Http\Controllers\API\PartnerController;
 use App\Http\Controllers\API\RoomCategoryController;
 use App\Http\Controllers\API\RoomDetailsController;
+use App\Http\Controllers\Client\ClientClickedHotel;
+use App\Http\Controllers\Client\OfferController;
 use App\Http\Controllers\partner\PartnerHotelUpdateController;
 use App\Http\Controllers\PartnerPromotionController;
 use App\Http\Controllers\SearchController;
@@ -35,6 +37,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+Route::get('left-offers', [OfferController::class, 'left_offers']);
+Route::get('middle-offers', [OfferController::class, 'middle_offers']);
+Route::get('right-offers', [OfferController::class, 'right_offers']);
+Route::post('clicked-hotel', [ClientClickedHotel::class, 'clicked_hotel']);
 Route::post('search-result', [SearchController::class, 'search_result']);
 Route::get('live-search/{location}', [SearchController::class, 'live_search']);
 

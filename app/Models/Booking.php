@@ -14,8 +14,11 @@ class Booking extends Model
         'room_type_id',
         'checkin',
         'checkout',
+        'quantity',
         'payment_status',
-        'status'
+        'status',
+        'paid_amount',
+        'due_amount',
     ];
 
 }

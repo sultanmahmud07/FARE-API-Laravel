@@ -16,7 +16,6 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('hotel_id');
             $table->unsignedBigInteger('room_id');
-            // $table->unsignedBigInteger('room_id');
             $table->date('checkin');
             $table->date('checkout');
             $table->tinyInteger('quantity');
@@ -28,7 +27,6 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('hotel_id')->references('id')->on('hotels');
             $table->foreign('room_id')->references('id')->on('room_details');
-            // $table->foreign('room_id')->references('id')->on('rooms');
             $table->timestamps();
         });
     }

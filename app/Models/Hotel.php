@@ -40,6 +40,10 @@ class Hotel extends Model
         return $this->hasMany(RoomDetails::class);
     }
 
+    public function offers(){
+        return $this->belongsToMany(AdminOffer::class);
+    }
+
 //    public function category(){
 //        return $this->hasMany(RoomCategory::class);
 //    }
